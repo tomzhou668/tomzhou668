@@ -11,13 +11,15 @@
   --light-grey: #e3e6e8;
   --dark-grey: #c1c6cb;
   --default-bg-color: #444b53;
-  --hl-bg: #23272c;
-  --hltools-bg: #1e2226;
-  --hl-color: #e5e9ed;
-  --hltools-color: #cbd2d9;
-  --hlnumber-bg: var(--hl-bg);
-  --hlnumber-color: #9ca6af;
-  --hlscrollbar-bg: #515860;
+  --hl-bg: #fff;
+  --hl-color: #22272d;
+  --hltools-color: #485763;
+  --hlnumber-color: #69747e;
+  --hlscrollbar-bg: #bcc6cd;
+  --hl-rule: #dce2e6;
+  --hl-keyword: #171717;
+  --hl-value: #92278f;
+  --hl-comment: #006eae;
 }
 
 html[data-theme="dark"] {
@@ -31,8 +33,15 @@ html[data-theme="dark"] {
   --code-paper: #30353a;
   --light-grey: #373c41;
   --dark-grey: #555d65;
-  --hl-bg: #16191c;
-  --hltools-bg: #121416;
+  --hl-bg: #000;
+  --hl-color: #e5e9ed;
+  --hltools-color: #cbd2d9;
+  --hlnumber-color: #9ca6af;
+  --hlscrollbar-bg: #515860;
+  --hl-rule: #30353a;
+  --hl-keyword: #a4c8ec;
+  --hl-value: #c4d9ec;
+  --hl-comment: #a2abb4;
   --btn-bg: #416589;
   --btn-color: #fff;
   --btn-hover-color: #34536e;
@@ -40,6 +49,8 @@ html[data-theme="dark"] {
 }
 
 html[data-theme] {
+  --hltools-bg: var(--hl-bg);
+  --hlnumber-bg: var(--hl-bg);
   --sidebar-bg: var(--global-bg);
   --sidebar-menu-bg: var(--card-bg);
   --search-bg: var(--card-bg);
@@ -59,8 +70,18 @@ html[data-theme] {
   --light-grey: var(--font-color);
   background-color: var(--header-surface);
 }
-html[data-theme="light"] #page-header:not(.not-top-img) {
+html[data-theme="light"] #page-header:not(.not-top-img),
+html[data-theme="light"] #pagination.pagination-post {
   background-image: linear-gradient(110deg, #e2f5ed, #e4effe);
+}
+html[data-theme="light"] #pagination.pagination-post .pagination-related {
+  --white: #293847;
+  --light-grey: #526b80;
+  background-color: transparent;
+}
+html[data-theme="light"] #pagination.pagination-post .cover { display: none; }
+html[data-theme="light"] #pagination.pagination-post .pagination-related:hover {
+  background-color: #d3ebe3;
 }
 #page-header #nav .site-name, #page-header #nav .site-page,
 #page-header #site-title, #page-header #scroll-down .scroll-down-effects {
@@ -83,7 +104,45 @@ html[data-theme="light"] #page-header:not(.not-top-img) {
   background-color: var(--code-paper);
   color: var(--text-highlight-color);
 }
+html[data-theme] .read-mode { --highlight-bg: var(--hl-bg); }
+html[data-theme] .container pre > code { background-color: var(--hl-bg); }
+.container figure.highlight, .container pre:not(figure.highlight pre) {
+  outline: 1px solid var(--hl-rule);
+}
+.container .highlight-tools { box-shadow: inset 0 -1px var(--hl-rule); }
+.container .highlight-tools i:hover { color: var(--accent); }
 .container figure.highlight pre [class] { color: inherit; }
-.container figure.highlight pre :is(.keyword,.built_in,.literal,.meta) { color: #a4c8ec; }
-.container figure.highlight pre :is(.string,.number,.title) { color: #c4d9ec; }
-.container figure.highlight pre .comment { color: #a2abb4; }
+.container figure.highlight pre :is(.keyword,.built_in,.literal,.meta) { color: var(--hl-keyword); }
+.container figure.highlight pre :is(.string,.number,.title) { color: var(--hl-value); }
+.container figure.highlight pre .comment { color: var(--hl-comment); }
+html[data-theme="light"] .container figure.highlight pre :is(.keyword,.type,.literal,.built_in) {
+  color: #171717;
+  font-weight: 700;
+}
+html[data-theme="light"] .container figure.highlight pre .meta,
+html[data-theme="light"] .container figure.highlight pre .meta * {
+  color: #008000;
+  font-weight: 400;
+}
+html[data-theme="light"] .container figure.highlight pre .title { color: #171717; }
+html[data-theme="light"] .container figure.highlight pre .string {
+  color: #0000cc;
+  font-weight: 700;
+}
+html[data-theme="light"] .container figure.highlight pre .string.syntax-char {
+  color: #171717;
+  font-weight: 400;
+}
+html[data-theme="light"] .container figure.highlight pre .meta .string {
+  color: #008000;
+  font-weight: 400;
+}
+html[data-theme="light"] .container figure.highlight pre .comment {
+  color: #006eae;
+  font-style: italic;
+}
+html[data-theme="light"] .container figure.highlight pre .number { color: #800080; }
+html[data-theme="light"] .container figure.highlight pre .syntax-symbol {
+  color: #d00000;
+  font-weight: 700;
+}
