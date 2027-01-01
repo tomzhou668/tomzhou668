@@ -163,7 +163,7 @@
 <p><code>train.py</code> 负责用带标注的图片训练 YOLOv5，让模型学会判断“图片里有什么物体，以及物体在哪里”。</p>
 <h2 id="train-py函数调用关系">train.py函数调用关系</h2>
 <p><strong>直接运行 <code>python train.py</code> 时，训练流程从文件底部启动。</strong></p>
-<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    opt = parse_opt()</span><br><span class="line">    main(opt)</span><br></pre></td></tr></table></figure>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> __name__ <span class="syntax-symbol">=</span><span class="syntax-symbol">=</span> <span class="string">&quot;__main__&quot;</span><span class="syntax-symbol">:</span></span><br><span class="line">    opt <span class="syntax-symbol">=</span> parse_opt<span class="syntax-symbol">(</span><span class="syntax-symbol">)</span></span><br><span class="line">    main<span class="syntax-symbol">(</span>opt<span class="syntax-symbol">)</span></span><br></pre></td></tr></table></figure>
 <p>按执行顺序看：</p>
 <ol>
 <li><strong><code>parse_opt()</code> 读取设置。</strong> 比如你要求训练 3 轮、每批 8 张图片，这些值就保存在 <code>opt.epochs</code> 和 <code>opt.batch_size</code> 中。</li>

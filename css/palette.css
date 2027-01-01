@@ -146,3 +146,47 @@ html[data-theme="light"] .container figure.highlight pre .syntax-symbol {
   color: #d00000;
   font-weight: 700;
 }
+
+/* Keep article links visible and usable with touch, mouse and keyboard. */
+#pagination.pagination-post .pagination-related {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 88px;
+  min-width: 0;
+  background: transparent;
+}
+#pagination.pagination-post .pagination-related .cover { display: none; }
+html[data-theme="dark"] #pagination.pagination-post { background: #272c31; }
+html[data-theme="dark"] #pagination.pagination-post .pagination-related {
+  --white: #e5e9ed;
+  --light-grey: #adb9c5;
+}
+#pagination.pagination-post .pagination-related:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#pagination.pagination-post .pagination-related .info { width: 100%; }
+#pagination.pagination-post .pagination-related .info .info-1,
+#pagination.pagination-post .pagination-related:not(.no-desc):hover .info .info-1 {
+  position: static;
+  width: 100%;
+  padding: 16px 24px;
+  opacity: 1;
+  transform: none;
+}
+#pagination.pagination-post .pagination-related .info .info-2 { display: none; }
+#pagination.pagination-post .pagination-related .info-item-2 {
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+}
+#pagination.pagination-post .pagination-related:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+@media screen and (max-width: 768px) {
+  #pagination.pagination-post .pagination-related { min-height: 70px; }
+  #pagination.pagination-post .pagination-related .info .info-1,
+  #pagination.pagination-post .pagination-related:not(.no-desc):hover .info .info-1 {
+    padding: 12px 18px;
+  }
+}
